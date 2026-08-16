@@ -1,0 +1,51 @@
+[
+    {
+        "id": "ui_template_display",
+        "type": "ui_template",
+        "z": "c79b8eefd3173249",
+        "group": "ui_group_weather",
+        "name": "แสดงผลสภาพอากาศ",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "format": "<div ng-if=\"msg.payload.location\" style=\"padding: 15px; background-color: #f4f6f7; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);\">\n    <h2 style=\"margin-top:0; color: #2c3e50;\">📍 {{msg.payload.location}}</h2>\n    <p style=\"font-size:12px; color:#7f8c8d; margin-top:-10px;\">พิกัด: {{msg.payload.lat}}, {{msg.payload.lon}}</p>\n    <hr style=\"border:1px solid #bdc3c7;\">\n    <div style=\"font-size: 16px; color: #34495e;\">\n        <p><strong>🌡️ อุณหภูมิ:</strong> <span style=\"color: #e74c3c; font-size: 20px; font-weight:bold;\">{{msg.payload.temp}}</span></p>\n        <p><strong>💨 ความเร็วลม:</strong> <span style=\"color: #2980b9; font-size: 20px; font-weight:bold;\">{{msg.payload.wind}}</span></p>\n        <p><strong>🌧️ ปริมาณฝน:</strong> <span style=\"color: #16a085; font-size: 20px; font-weight:bold;\">{{msg.payload.rain}}</span></p>\n    </div>\n</div>\n\n<div ng-if=\"msg.payload.error\" style=\"padding: 15px; background-color: #ffeaa7; border-radius: 10px; color: #d63031;\">\n    <strong>แจ้งเตือน:</strong> {{msg.payload.error}}\n</div>\n\n<div ng-if=\"!msg.payload\" style=\"padding: 15px; text-align:center; color:#95a5a6;\">\n    กรุณากรอกข้อมูลพิกัดด้านบนและกด <b>\"ค้นหา\"</b>\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1510,
+        "y": 320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ui_group_weather",
+        "type": "ui_group",
+        "name": "ระบบตรวจสอบสภาพอากาศ",
+        "tab": "ui_tab_weather",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "ui_tab_weather",
+        "type": "ui_tab",
+        "name": "Weather App",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "25117095ad5c9bd7",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
